@@ -8,6 +8,8 @@ declare global {
         organizationId: string;
         role: Role;
       };
+      /** Raw request body buffer – captured by express.json({ verify }) for webhook signature verification. */
+      rawBody?: Buffer;
     }
   }
 }

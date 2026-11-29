@@ -8,15 +8,35 @@ import bookingRoutes from './routes/booking.routes';
 import publicRoutes from './routes/public.routes';
 import serviceRoutes from './routes/service.routes';
 import staffRoutes from './routes/staff.routes';
+import webhookRoutes from './routes/webhook.routes';
 
 const app = express();
-app.use(express.json());
+
+// ---------------------------------------------------------------------------
+// Capture the raw body buffer BEFORE JSON parsing.
+// This is needed for webhook signature verification – Razorpay signs the raw
+// request bytes, so we must compare against the exact same bytes (not a
+// re-serialised JSON string).
+//
+// Interview note – express.json() normally discards the raw buffer after
+// parsing. The `verify` callback gives us a hook to stash it on `req` before
+// that happens.
+// ---------------------------------------------------------------------------
+app.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      (req as Express.Request).rawBody = buf;
+    },
+  }),
+);
+
 app.use('/api/auth', authRoutes);
 app.use('/api/availability', availabilityRoutes);
 app.use('/api/bookings', bookingRoutes);
 app.use('/api/public', publicRoutes);
 app.use('/api/services', serviceRoutes);
 app.use('/api/staff', staffRoutes);
+app.use('/api/webhooks', webhookRoutes);
 
 // PostgreSQL connection (Port 5432)
 const pgPool = new Pool({
