@@ -11,7 +11,7 @@ else
 end
 `;
 
-function buildSlotLockKey(
+export function buildSlotLockKey(
   orgId: string,
   staffId: string,
   startTimeISO: string

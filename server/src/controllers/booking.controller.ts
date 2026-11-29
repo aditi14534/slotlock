@@ -3,9 +3,10 @@ import { Request, Response } from 'express';
 import { BookingStatus, Prisma, Role } from '@prisma/client';
 import { z } from 'zod';
 import prisma from '../config/prisma';
+import redis from '../config/redis';
 import { hashPassword } from '../utils/password';
 import { generateTimeSlots } from '../utils/slotGenerator';
-import { acquireSlotLock, releaseSlotLock } from '../utils/slotLock';
+import { acquireSlotLock, buildSlotLockKey, releaseSlotLock } from '../utils/slotLock';
 
 const MS_PER_MINUTE = 60_000;
 const MS_PER_DAY = 24 * 60 * 60 * 1000;
@@ -15,6 +16,19 @@ const slugParamSchema = z.object({
   slug: z.string().trim().toLowerCase().min(1, 'Organization slug is required'),
 });
 
+const publicBookingParamSchema = z.object({
+  slug: z.string().trim().toLowerCase().min(1, 'Organization slug is required'),
+  bookingId: z.string().uuid('Invalid bookingId'),
+});
+
+const bookingIdParamSchema = z.object({
+  bookingId: z.string().uuid('Invalid bookingId'),
+});
+
+const updateBookingStatusSchema = z.object({
+  status: z.enum(['COMPLETED', 'CANCELLED']),
+});
+
 const holdBookingSchema = z.object({
   serviceId: z.string().uuid('Invalid serviceId'),
   staffId: z.string().uuid('Invalid staffId'),
@@ -22,6 +36,16 @@ const holdBookingSchema = z.object({
   customerName: z.string().trim().min(2, 'Customer name must be at least 2 characters').max(100),
   customerEmail: z.string().trim().toLowerCase().email('Invalid customer email address'),
 });
+
+const publicUserSelect = {
+  id: true,
+  organizationId: true,
+  email: true,
+  name: true,
+  role: true,
+  createdAt: true,
+  updatedAt: true,
+} satisfies Prisma.UserSelect;
 
 const bookingSelect = {
   id: true,
@@ -49,15 +73,14 @@ const bookingSelect = {
     },
   },
   customer: {
-    select: {
-      id: true,
-      organizationId: true,
-      email: true,
-      name: true,
-      role: true,
-      createdAt: true,
-      updatedAt: true,
-    },
+    select: publicUserSelect,
+  },
+} satisfies Prisma.BookingSelect;
+
+const bookingWithStaffSelect = {
+  ...bookingSelect,
+  staff: {
+    select: publicUserSelect,
   },
 } satisfies Prisma.BookingSelect;
 
@@ -309,6 +332,221 @@ export async function listBookings(req: Request, res: Response): Promise<void> {
     res.status(200).json({ bookings });
   } catch (error) {
     console.error('listBookings error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+}
+
+/**
+ * Retrieve a single public booking by organization slug and booking ID.
+ */
+export async function getPublicBooking(req: Request, res: Response): Promise<void> {
+  const parsedParams = publicBookingParamSchema.safeParse(req.params);
+  if (!parsedParams.success) {
+    res.status(400).json({
+      error: 'Validation failed',
+      details: parsedParams.error.issues,
+    });
+    return;
+  }
+
+  const { slug, bookingId } = parsedParams.data;
+
+  try {
+    const organization = await prisma.organization.findUnique({
+      where: { slug },
+      select: { id: true },
+    });
+
+    if (!organization) {
+      res.status(404).json({ error: 'Organization not found' });
+      return;
+    }
+
+    const booking = await prisma.booking.findFirst({
+      where: {
+        id: bookingId,
+        organizationId: organization.id,
+      },
+      select: bookingWithStaffSelect,
+    });
+
+    if (!booking) {
+      res.status(404).json({ error: 'Booking not found' });
+      return;
+    }
+
+    res.status(200).json({ booking });
+  } catch (error) {
+    console.error('getPublicBooking error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+}
+
+/**
+ * Cancel a HELD or CONFIRMED booking from the public booking page and release any active slot lock.
+ */
+export async function cancelPublicBooking(req: Request, res: Response): Promise<void> {
+  const parsedParams = publicBookingParamSchema.safeParse(req.params);
+  if (!parsedParams.success) {
+    res.status(400).json({
+      error: 'Validation failed',
+      details: parsedParams.error.issues,
+    });
+    return;
+  }
+
+  const { slug, bookingId } = parsedParams.data;
+
+  try {
+    const organization = await prisma.organization.findUnique({
+      where: { slug },
+      select: { id: true },
+    });
+
+    if (!organization) {
+      res.status(404).json({ error: 'Organization not found' });
+      return;
+    }
+
+    const existingBooking = await prisma.booking.findFirst({
+      where: {
+        id: bookingId,
+        organizationId: organization.id,
+      },
+      select: {
+        id: true,
+        organizationId: true,
+        staffId: true,
+        startTime: true,
+        status: true,
+      },
+    });
+
+    if (!existingBooking) {
+      res.status(404).json({ error: 'Booking not found' });
+      return;
+    }
+
+    if (
+      existingBooking.status === BookingStatus.CANCELLED ||
+      existingBooking.status === BookingStatus.EXPIRED
+    ) {
+      res.status(400).json({ error: 'Booking is already cancelled or expired' });
+      return;
+    }
+
+    if (existingBooking.status === BookingStatus.COMPLETED) {
+      res.status(400).json({ error: 'Completed booking cannot be cancelled' });
+      return;
+    }
+
+    const isHeld = existingBooking.status === BookingStatus.HELD;
+
+    const booking = await prisma.booking.update({
+      where: { id: existingBooking.id },
+      data: {
+        status: BookingStatus.CANCELLED,
+        ...(isHeld ? { holdExpiresAt: null } : {}),
+      },
+      select: bookingWithStaffSelect,
+    });
+
+    if (isHeld) {
+      await redis.del(
+        buildSlotLockKey(
+          existingBooking.organizationId,
+          existingBooking.staffId,
+          existingBooking.startTime.toISOString()
+        )
+      );
+    }
+
+    res.status(200).json({ booking });
+  } catch (error) {
+    console.error('cancelPublicBooking error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+}
+
+/**
+ * Update a booking status to COMPLETED or CANCELLED by an authorized OWNER or assigned STAFF member.
+ */
+export async function updateBookingStatus(req: Request, res: Response): Promise<void> {
+  if (!req.user) {
+    res.status(401).json({ error: 'Authentication required' });
+    return;
+  }
+
+  const parsedParams = bookingIdParamSchema.safeParse(req.params);
+  if (!parsedParams.success) {
+    res.status(400).json({
+      error: 'Validation failed',
+      details: parsedParams.error.issues,
+    });
+    return;
+  }
+
+  const parsedBody = updateBookingStatusSchema.safeParse(req.body);
+  if (!parsedBody.success) {
+    res.status(400).json({
+      error: 'Validation failed',
+      details: parsedBody.error.issues,
+    });
+    return;
+  }
+
+  const { bookingId } = parsedParams.data;
+  const { status } = parsedBody.data;
+
+  try {
+    const existingBooking = await prisma.booking.findUnique({
+      where: { id: bookingId },
+      select: {
+        id: true,
+        organizationId: true,
+        staffId: true,
+        startTime: true,
+        status: true,
+        holdExpiresAt: true,
+      },
+    });
+
+    if (!existingBooking || existingBooking.organizationId !== req.user.organizationId) {
+      res.status(404).json({ error: 'Booking not found' });
+      return;
+    }
+
+    if (req.user.role === Role.STAFF && existingBooking.staffId !== req.user.userId) {
+      res.status(403).json({ error: 'Forbidden: you can only update your own bookings' });
+      return;
+    }
+
+    const isTransitionFromHeld = existingBooking.status === BookingStatus.HELD;
+
+    const booking = await prisma.booking.update({
+      where: { id: existingBooking.id },
+      data: {
+        status: status as BookingStatus,
+        ...(isTransitionFromHeld || existingBooking.holdExpiresAt !== null
+          ? { holdExpiresAt: null }
+          : {}),
+      },
+      select: bookingWithStaffSelect,
+    });
+
+    if (isTransitionFromHeld) {
+      await redis.del(
+        buildSlotLockKey(
+          existingBooking.organizationId,
+          existingBooking.staffId,
+          existingBooking.startTime.toISOString()
+        )
+      );
+    }
+
+    res.status(200).json({ booking });
+  } catch (error) {
+    console.error('updateBookingStatus error:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 }
