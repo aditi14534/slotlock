@@ -255,14 +255,24 @@ export async function holdBooking(req: Request, res: Response): Promise<void> {
           select: { id: true },
         });
 
-        // Clear any expired HELD record for this exact slot so the unique constraint allows a fresh hold.
+        // Clear any expired HELD, CANCELLED, or EXPIRED record for this exact slot
+        // so the unique constraint allows a fresh hold.
         await tx.booking.deleteMany({
           where: {
             organizationId: organization.id,
             staffId,
             startTime: startTimeDate,
-            status: BookingStatus.HELD,
-            holdExpiresAt: { lte: holdNow },
+            OR: [
+              {
+                status: BookingStatus.HELD,
+                holdExpiresAt: { lte: holdNow },
+              },
+              {
+                status: {
+                  in: [BookingStatus.CANCELLED, BookingStatus.EXPIRED],
+                },
+              },
+            ],
           },
         });
 

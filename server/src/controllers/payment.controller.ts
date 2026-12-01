@@ -4,6 +4,7 @@ import { BookingStatus } from '@prisma/client';
 import prisma from '../config/prisma';
 import redis from '../config/redis';
 import { createRazorpayOrder, verifyWebhookSignature } from '../services/razorpay.service';
+import { buildSlotLockKey } from '../utils/slotLock';
 
 // ---------------------------------------------------------------------------
 // POST /api/public/:slug/bookings/:bookingId/create-order
@@ -246,6 +247,108 @@ export async function handleRazorpayWebhook(req: Request, res: Response): Promis
     res.status(200).json({ status: 'processed' });
   } catch (error) {
     console.error('handleRazorpayWebhook error:', error);
+    res.status(500).json({ error: 'Internal server error' });
+  }
+}
+
+/**
+ * Dev-only endpoint to simulate a successful Razorpay payment capture when using placeholder keys.
+ */
+export async function simulatePayment(req: Request, res: Response): Promise<void> {
+  const keyId = process.env.RAZORPAY_KEY_ID ?? '';
+  if (!keyId.startsWith('rzp_test_placeholder')) {
+    res.status(403).json({ error: 'Payment simulation is only enabled in sandbox placeholder mode' });
+    return;
+  }
+
+  const slug = req.params.slug as string;
+  const bookingId = req.params.bookingId as string;
+
+  try {
+    const organization = await prisma.organization.findUnique({
+      where: { slug },
+      select: { id: true },
+    });
+
+    if (!organization) {
+      res.status(404).json({ error: 'Organization not found' });
+      return;
+    }
+
+    const booking = await prisma.booking.findFirst({
+      where: {
+        id: bookingId,
+        organizationId: organization.id,
+      },
+      include: { service: { select: { priceInPaise: true } } },
+    });
+
+    if (!booking) {
+      res.status(404).json({ error: 'Booking not found' });
+      return;
+    }
+
+    if (booking.status !== BookingStatus.HELD) {
+      res.status(400).json({ error: `Booking status is '${booking.status}', expected 'HELD'` });
+      return;
+    }
+
+    if (booking.holdExpiresAt && booking.holdExpiresAt <= new Date()) {
+      res.status(409).json({ error: 'Booking hold has expired' });
+      return;
+    }
+
+    const simulatedEventId = `sim_evt_${crypto.randomUUID()}`;
+    const simulatedPaymentId = `sim_pay_${crypto.randomUUID().slice(0, 12)}`;
+
+    await prisma.$transaction(async (tx) => {
+      await tx.paymentEvent.create({
+        data: {
+          bookingId: booking.id,
+          razorpayEventId: simulatedEventId,
+          razorpayOrderId: booking.razorpayOrderId,
+          razorpayPaymentId: simulatedPaymentId,
+          eventType: 'payment.captured',
+          amountInPaise: booking.service.priceInPaise,
+          currency: 'INR',
+          status: 'captured',
+          payload: {
+            simulated: true,
+            bookingId: booking.id,
+            razorpayOrderId: booking.razorpayOrderId,
+            razorpayPaymentId: simulatedPaymentId,
+          },
+        },
+      });
+
+      await tx.booking.update({
+        where: { id: booking.id },
+        data: {
+          status: BookingStatus.CONFIRMED,
+          holdExpiresAt: null,
+        },
+      });
+    });
+
+    const lockKey = buildSlotLockKey(
+      booking.organizationId,
+      booking.staffId,
+      booking.startTime.toISOString(),
+    );
+
+    try {
+      await redis.del(lockKey);
+    } catch (releaseErr) {
+      console.error('Post-simulation redis.del error:', releaseErr);
+    }
+
+    res.status(200).json({
+      status: 'confirmed',
+      bookingId: booking.id,
+      paymentId: simulatedPaymentId,
+    });
+  } catch (error) {
+    console.error('simulatePayment error:', error);
     res.status(500).json({ error: 'Internal server error' });
   }
 }
