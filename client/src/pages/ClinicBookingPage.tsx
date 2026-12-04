@@ -196,12 +196,12 @@ export function ClinicBookingPage() {
     return (
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <div className="animate-pulse space-y-6">
-          <div className="h-28 rounded-2xl bg-slate-200" />
+          <div className="h-28 rounded-2xl border border-zinc-800/90 bg-zinc-950" />
           <div className="grid gap-4 sm:grid-cols-2">
-            <div className="h-32 rounded-2xl bg-slate-200" />
-            <div className="h-32 rounded-2xl bg-slate-200" />
+            <div className="h-32 rounded-2xl border border-zinc-800/90 bg-zinc-950" />
+            <div className="h-32 rounded-2xl border border-zinc-800/90 bg-zinc-950" />
           </div>
-          <div className="h-44 rounded-2xl bg-slate-200" />
+          <div className="h-44 rounded-2xl border border-zinc-800/90 bg-zinc-950" />
         </div>
       </div>
     );
@@ -210,10 +210,10 @@ export function ClinicBookingPage() {
   if (catalogError || !catalog) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center">
-          <AlertCircle className="mx-auto h-10 w-10 text-rose-600" />
-          <h1 className="mt-3 text-xl font-semibold text-slate-900">Clinic Unavailable</h1>
-          <p className="mt-1.5 text-sm text-rose-700">
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/15 p-6 text-center">
+          <AlertCircle className="mx-auto h-10 w-10 text-rose-400" />
+          <h1 className="mt-3 text-xl font-semibold text-zinc-100">Clinic Unavailable</h1>
+          <p className="mt-1.5 text-sm text-rose-300">
             {catalogError ?? 'We could not find this clinic.'}
           </p>
         </div>
@@ -231,22 +231,22 @@ export function ClinicBookingPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       {/* Clinic Hero */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <section className="rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-[#0A0818] via-indigo-950/70 to-black p-6 shadow-xl shadow-black/40 sm:p-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-500/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-300">
               <ShieldCheck className="h-3.5 w-3.5" />
               5-Minute Atomic Slot Hold
             </span>
-            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">
+            <h1 className="mt-2.5 text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
               {organization.name}
             </h1>
-            <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500">
-              <MapPin className="h-4 w-4 text-slate-400" />
+            <p className="mt-1 flex items-center gap-1.5 text-sm text-zinc-400">
+              <MapPin className="h-4 w-4 text-indigo-400" />
               <span>Timezone: {organization.timezone}</span>
             </p>
           </div>
-          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+          <div className="rounded-xl border border-zinc-800/90 bg-black/60 px-4 py-3 text-sm text-zinc-300">
             Select a service, specialist, and time slot to lock your appointment for checkout.
           </div>
         </div>
@@ -255,16 +255,16 @@ export function ClinicBookingPage() {
       <div className="mt-8 grid gap-8 lg:grid-cols-3">
         <div className="space-y-8 lg:col-span-2">
           {/* Step 1: Select Service */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-6 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-xs font-bold text-white">
                 1
               </span>
-              <h2 className="text-lg font-semibold text-slate-900">Select Service</h2>
+              <h2 className="text-lg font-semibold text-zinc-100">Select Service</h2>
             </div>
 
             {services.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">No active services available.</p>
+              <p className="mt-4 text-sm text-zinc-400">No active services available.</p>
             ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {services.map((service) => {
@@ -276,30 +276,30 @@ export function ClinicBookingPage() {
                       onClick={() => setSelectedService(service)}
                       className={`flex flex-col justify-between rounded-xl border p-4 text-left transition ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
-                          : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                          ? 'border-indigo-500 bg-indigo-500/15 text-indigo-200 ring-2 ring-indigo-500/25'
+                          : 'border-zinc-800/90 bg-zinc-950 hover:border-indigo-500/40'
                       }`}
                     >
                       <div>
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-semibold text-slate-900">{service.name}</h3>
+                          <h3 className="font-semibold text-zinc-100">{service.name}</h3>
                           {isSelected && (
-                            <CheckCircle2 className="h-5 w-5 shrink-0 text-indigo-600" />
+                            <CheckCircle2 className="h-5 w-5 shrink-0 text-indigo-400" />
                           )}
                         </div>
                         {service.description && (
-                          <p className="mt-1 line-clamp-2 text-xs text-slate-500">
+                          <p className="mt-1 line-clamp-2 text-xs text-zinc-400">
                             {service.description}
                           </p>
                         )}
                       </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-sm">
-                        <span className="inline-flex items-center gap-1 text-slate-600">
-                          <Clock className="h-3.5 w-3.5 text-slate-400" />
+                      <div className="mt-4 flex items-center justify-between border-t border-zinc-800/80 pt-3 text-sm">
+                        <span className="inline-flex items-center gap-1 text-zinc-400">
+                          <Clock className="h-3.5 w-3.5 text-zinc-500" />
                           {service.durationMinutes} min
                         </span>
-                        <span className="font-bold text-slate-900">
+                        <span className="font-bold text-zinc-100">
                           {formatInrFromPaise(service.priceInPaise)}
                         </span>
                       </div>
@@ -311,16 +311,16 @@ export function ClinicBookingPage() {
           </section>
 
           {/* Step 2: Select Specialist */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-6 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-xs font-bold text-white">
                 2
               </span>
-              <h2 className="text-lg font-semibold text-slate-900">Select Specialist</h2>
+              <h2 className="text-lg font-semibold text-zinc-100">Select Specialist</h2>
             </div>
 
             {staff.length === 0 ? (
-              <p className="mt-4 text-sm text-slate-500">No specialists available.</p>
+              <p className="mt-4 text-sm text-zinc-400">No specialists available.</p>
             ) : (
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 {staff.map((member) => {
@@ -332,24 +332,24 @@ export function ClinicBookingPage() {
                       onClick={() => setSelectedStaff(member)}
                       className={`flex items-center gap-3.5 rounded-xl border p-4 text-left transition ${
                         isSelected
-                          ? 'border-indigo-600 bg-indigo-50/60 ring-2 ring-indigo-600/20'
-                          : 'border-slate-200 bg-white hover:border-slate-300 hover:bg-slate-50'
+                          ? 'border-indigo-500 bg-indigo-500/15 text-indigo-200 ring-2 ring-indigo-500/25'
+                          : 'border-zinc-800/90 bg-zinc-950 hover:border-indigo-500/40'
                       }`}
                     >
                       <span
                         className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${
                           isSelected
-                            ? 'bg-indigo-600 text-white'
-                            : 'bg-slate-100 text-slate-600'
+                            ? 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-white'
+                            : 'border border-zinc-800 bg-black text-zinc-400'
                         }`}
                       >
                         <Stethoscope className="h-5 w-5" />
                       </span>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-semibold text-slate-900">{member.name}</p>
-                        <p className="truncate text-xs text-slate-500">{member.role}</p>
+                        <p className="truncate font-semibold text-zinc-100">{member.name}</p>
+                        <p className="truncate text-xs text-zinc-400">{member.role}</p>
                       </div>
-                      {isSelected && <CheckCircle2 className="h-5 w-5 shrink-0 text-indigo-600" />}
+                      {isSelected && <CheckCircle2 className="h-5 w-5 shrink-0 text-indigo-400" />}
                     </button>
                   );
                 })}
@@ -358,12 +358,12 @@ export function ClinicBookingPage() {
           </section>
 
           {/* Step 3: Select Date & Time Slot */}
-          <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <section className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-6 shadow-sm">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-xs font-bold text-white">
                 3
               </span>
-              <h2 className="text-lg font-semibold text-slate-900">Select Date & Time</h2>
+              <h2 className="text-lg font-semibold text-zinc-100">Select Date & Time</h2>
             </div>
 
             <div className="mt-4 flex gap-2 overflow-x-auto pb-2">
@@ -376,13 +376,13 @@ export function ClinicBookingPage() {
                     onClick={() => setSelectedDate(d.dateStr)}
                     className={`flex min-w-[4.5rem] shrink-0 flex-col items-center rounded-xl border px-3 py-2.5 transition ${
                       isSelected
-                        ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
-                        : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300 hover:bg-slate-50'
+                        ? 'border-indigo-500 bg-indigo-500/15 text-indigo-200 shadow-sm'
+                        : 'border-zinc-800/90 bg-zinc-950 text-zinc-300 hover:border-indigo-500/40'
                     }`}
                   >
                     <span
                       className={`text-[11px] font-medium uppercase ${
-                        isSelected ? 'text-indigo-100' : 'text-slate-400'
+                        isSelected ? 'text-indigo-300' : 'text-zinc-500'
                       }`}
                     >
                       {d.weekday}
@@ -390,7 +390,7 @@ export function ClinicBookingPage() {
                     <span className="mt-0.5 text-base font-bold">{d.dayNum}</span>
                     <span
                       className={`text-[11px] ${
-                        isSelected ? 'text-indigo-100' : 'text-slate-500'
+                        isSelected ? 'text-indigo-300' : 'text-zinc-400'
                       }`}
                     >
                       {d.month}
@@ -401,9 +401,9 @@ export function ClinicBookingPage() {
             </div>
 
             <div className="mt-5">
-              <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+              <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5" />
+                  <Calendar className="h-3.5 w-3.5 text-indigo-400" />
                   Available slots for {selectedDate} (UTC)
                 </span>
               </div>
@@ -411,15 +411,15 @@ export function ClinicBookingPage() {
               {slotsLoading ? (
                 <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
                   {Array.from({ length: 8 }).map((_, idx) => (
-                    <div key={idx} className="h-10 animate-pulse rounded-lg bg-slate-100" />
+                    <div key={idx} className="h-10 animate-pulse rounded-lg bg-zinc-900" />
                   ))}
                 </div>
               ) : slotsError ? (
-                <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-700">
+                <div className="mt-3 rounded-xl border border-rose-500/30 bg-rose-500/15 p-3 text-sm text-rose-300">
                   {slotsError}
                 </div>
               ) : slots.length === 0 ? (
-                <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 p-4 text-center text-sm text-slate-500">
+                <div className="mt-3 rounded-xl border border-zinc-800/90 bg-black p-4 text-center text-sm text-zinc-400">
                   No working hours scheduled for this specialist on {selectedDate}. Try another date
                   (e.g. Monday).
                 </div>
@@ -433,7 +433,7 @@ export function ClinicBookingPage() {
                           key={slot.startTime}
                           type="button"
                           disabled
-                          className="cursor-not-allowed rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-xs font-medium text-slate-400 line-through"
+                          className="cursor-not-allowed rounded-lg border border-zinc-900 bg-zinc-950 px-3 py-2 text-xs font-medium text-zinc-600 line-through"
                         >
                           {formatSlotTime(slot.startTime)}
                         </button>
@@ -450,8 +450,8 @@ export function ClinicBookingPage() {
                         }}
                         className={`rounded-lg border px-3 py-2 text-xs font-semibold transition ${
                           isSelected
-                            ? 'border-indigo-600 bg-indigo-600 text-white shadow-sm'
-                            : 'border-slate-200 bg-white text-slate-800 hover:border-indigo-400 hover:bg-indigo-50'
+                            ? 'border-indigo-500 bg-indigo-500/15 text-indigo-200 shadow-sm'
+                            : 'border-zinc-800/90 bg-zinc-950 text-zinc-200 hover:border-indigo-500/40'
                         }`}
                       >
                         {formatSlotTime(slot.startTime)}
@@ -468,39 +468,39 @@ export function ClinicBookingPage() {
         <aside className="lg:col-span-1">
           <form
             onSubmit={handleHoldSubmit}
-            className="sticky top-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm"
+            className="sticky top-24 rounded-2xl border border-zinc-800/90 bg-[#09090E] p-6 shadow-sm"
           >
             <div className="flex items-center gap-2.5">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-indigo-600 text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-xs font-bold text-white">
                 4
               </span>
-              <h2 className="text-lg font-semibold text-slate-900">Patient Details</h2>
+              <h2 className="text-lg font-semibold text-zinc-100">Patient Details</h2>
             </div>
 
-            <div className="mt-4 space-y-2 rounded-xl border border-slate-100 bg-slate-50 p-3.5 text-xs text-slate-600">
+            <div className="mt-4 space-y-2 rounded-xl border border-zinc-800/90 bg-black p-3.5 text-xs text-zinc-400">
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Service</span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-zinc-500">Service</span>
+                <span className="font-semibold text-zinc-100">
                   {selectedService?.name ?? '—'}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Specialist</span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-zinc-500">Specialist</span>
+                <span className="font-semibold text-zinc-100">
                   {selectedStaff?.name ?? '—'}
                 </span>
               </div>
               <div className="flex justify-between gap-2">
-                <span className="text-slate-500">Date & Time</span>
-                <span className="font-semibold text-slate-900">
+                <span className="text-zinc-500">Date & Time</span>
+                <span className="font-semibold text-zinc-100">
                   {selectedSlot
                     ? `${selectedDate} · ${formatSlotTime(selectedSlot.startTime)}`
                     : 'Select a slot'}
                 </span>
               </div>
-              <div className="flex justify-between gap-2 border-t border-slate-200 pt-2 text-sm">
-                <span className="font-medium text-slate-700">Consultation Fee</span>
-                <span className="font-bold text-slate-900">
+              <div className="flex justify-between gap-2 border-t border-zinc-800/90 pt-2 text-sm">
+                <span className="font-medium text-zinc-300">Consultation Fee</span>
+                <span className="font-bold text-indigo-300">
                   {selectedService ? formatInrFromPaise(selectedService.priceInPaise) : '—'}
                 </span>
               </div>
@@ -510,12 +510,12 @@ export function ClinicBookingPage() {
               <div>
                 <label
                   htmlFor="customerName"
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-zinc-300"
                 >
                   Full Name *
                 </label>
                 <div className="relative mt-1">
-                  <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
+                  <User className="pointer-events-none absolute left-3 top-2.5 h-4 w-4 text-zinc-500" />
                   <input
                     id="customerName"
                     type="text"
@@ -524,7 +524,7 @@ export function ClinicBookingPage() {
                     value={customerName}
                     onChange={(e) => setCustomerName(e.target.value)}
                     placeholder="Aditi Verma"
-                    className="w-full rounded-xl border border-slate-300 py-2 pl-9 pr-3 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20"
+                    className="w-full rounded-xl border border-zinc-800 bg-black py-2 pl-9 pr-3 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25"
                   />
                 </div>
               </div>
@@ -532,7 +532,7 @@ export function ClinicBookingPage() {
               <div>
                 <label
                   htmlFor="customerEmail"
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-zinc-300"
                 >
                   Email Address *
                 </label>
@@ -543,14 +543,14 @@ export function ClinicBookingPage() {
                   value={customerEmail}
                   onChange={(e) => setCustomerEmail(e.target.value)}
                   placeholder="aditi@example.com"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20"
+                  className="mt-1 w-full rounded-xl border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="customerPhone"
-                  className="block text-xs font-medium text-slate-700"
+                  className="block text-xs font-medium text-zinc-300"
                 >
                   Phone Number (Optional)
                 </label>
@@ -560,14 +560,14 @@ export function ClinicBookingPage() {
                   value={customerPhone}
                   onChange={(e) => setCustomerPhone(e.target.value)}
                   placeholder="+91 98765 43210"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3 py-2 text-sm text-slate-900 outline-none transition focus:border-indigo-600 focus:ring-2 focus:ring-indigo-600/20"
+                  className="mt-1 w-full rounded-xl border border-zinc-800 bg-black px-3 py-2 text-sm text-zinc-100 placeholder-zinc-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/25"
                 />
               </div>
             </div>
 
             {submitError && (
-              <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800">
-                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+              <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/15 p-3 text-xs text-amber-300">
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
                 <span>{submitError}</span>
               </div>
             )}
@@ -575,7 +575,7 @@ export function ClinicBookingPage() {
             <button
               type="submit"
               disabled={!canSubmit}
-              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:from-indigo-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? (
                 <>
@@ -587,7 +587,7 @@ export function ClinicBookingPage() {
               )}
             </button>
 
-            <p className="mt-3 text-center text-[11px] text-slate-400">
+            <p className="mt-3 text-center text-[11px] text-zinc-500">
               Your slot is reserved for 5 minutes while you complete payment.
             </p>
           </form>

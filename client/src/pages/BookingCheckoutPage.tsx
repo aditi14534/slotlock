@@ -160,10 +160,10 @@ export function BookingCheckoutPage() {
   if (loading) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-        <div className="animate-pulse space-y-5 rounded-2xl border border-slate-200 bg-white p-6">
-          <div className="h-8 w-48 rounded-lg bg-slate-200" />
-          <div className="h-24 rounded-xl bg-slate-200" />
-          <div className="h-32 rounded-xl bg-slate-200" />
+        <div className="animate-pulse space-y-5 rounded-2xl border border-zinc-800/90 bg-[#09090E] p-6">
+          <div className="h-8 w-48 rounded-lg bg-zinc-900" />
+          <div className="h-24 rounded-xl bg-zinc-900" />
+          <div className="h-32 rounded-xl bg-zinc-900" />
         </div>
       </div>
     );
@@ -172,15 +172,15 @@ export function BookingCheckoutPage() {
   if (error || !booking) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-        <div className="rounded-2xl border border-rose-200 bg-rose-50 p-6 text-center">
-          <AlertCircle className="mx-auto h-10 w-10 text-rose-600" />
-          <h1 className="mt-3 text-xl font-semibold text-slate-900">Booking Not Found</h1>
-          <p className="mt-1.5 text-sm text-rose-700">
+        <div className="rounded-2xl border border-rose-500/30 bg-rose-500/15 p-6 text-center">
+          <AlertCircle className="mx-auto h-10 w-10 text-rose-400" />
+          <h1 className="mt-3 text-xl font-semibold text-zinc-100">Booking Not Found</h1>
+          <p className="mt-1.5 text-sm text-rose-300">
             {error ?? 'We could not find this booking.'}
           </p>
           <Link
             to={`/c/${slug}`}
-            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-slate-800"
+            className="mt-5 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:from-indigo-500 hover:to-violet-500"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Clinic
@@ -201,21 +201,21 @@ export function BookingCheckoutPage() {
   if (isExpired) {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-        <div className="rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-sm">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+        <div className="rounded-2xl border border-amber-500/30 bg-[#09090E] p-8 text-center shadow-sm">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-amber-500/30 bg-amber-500/15 text-amber-300">
             <Timer className="h-7 w-7" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">
+          <h1 className="mt-4 text-2xl font-bold text-zinc-100">
             Hold Expired — Slot Released
           </h1>
-          <p className="mt-2 text-sm text-slate-600">
-            Your 5-minute reservation for <span className="font-semibold">{serviceName}</span>{' '}
-            with <span className="font-semibold">{doctorName}</span> has timed out, and the slot
+          <p className="mt-2 text-sm text-zinc-400">
+            Your 5-minute reservation for <span className="font-semibold text-zinc-200">{serviceName}</span>{' '}
+            with <span className="font-semibold text-zinc-200">{doctorName}</span> has timed out, and the slot
             is now open for other patients.
           </p>
           <Link
             to={`/c/${slug}`}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:from-indigo-500 hover:to-violet-500"
           >
             <ArrowLeft className="h-4 w-4" />
             Choose Another Time Slot
@@ -228,17 +228,17 @@ export function BookingCheckoutPage() {
   if (booking.status === 'CANCELLED') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-sm">
-          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-slate-100 text-slate-600">
+        <div className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-8 text-center shadow-sm">
+          <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full border border-rose-500/30 bg-rose-500/15 text-rose-300">
             <XCircle className="h-7 w-7" />
           </span>
-          <h1 className="mt-4 text-2xl font-bold text-slate-900">Booking Cancelled</h1>
-          <p className="mt-2 text-sm text-slate-600">
+          <h1 className="mt-4 text-2xl font-bold text-zinc-100">Booking Cancelled</h1>
+          <p className="mt-2 text-sm text-zinc-400">
             This appointment hold has been cancelled and the slot was released.
           </p>
           <Link
             to={`/c/${slug}`}
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:from-indigo-500 hover:to-violet-500"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to {clinicName}
@@ -251,59 +251,59 @@ export function BookingCheckoutPage() {
   if (booking.status === 'CONFIRMED' || booking.status === 'COMPLETED') {
     return (
       <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-        <div className="overflow-hidden rounded-2xl border border-emerald-200 bg-white shadow-sm">
-          <div className="bg-emerald-600 px-6 py-6 text-white">
+        <div className="overflow-hidden rounded-2xl border border-emerald-500/30 bg-[#09090E] shadow-sm">
+          <div className="border-b border-emerald-500/30 bg-gradient-to-r from-emerald-950/80 via-emerald-900/50 to-black px-6 py-6 text-white">
             <div className="flex items-center gap-3">
-              <BadgeCheck className="h-8 w-8 shrink-0" />
+              <BadgeCheck className="h-8 w-8 shrink-0 text-emerald-300" />
               <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-100">
+                <p className="text-xs font-semibold uppercase tracking-wider text-emerald-300">
                   Confirmed Appointment Pass
                 </p>
-                <h1 className="text-2xl font-bold">{clinicName}</h1>
+                <h1 className="text-2xl font-bold text-zinc-100">{clinicName}</h1>
               </div>
             </div>
           </div>
 
           <div className="space-y-5 p-6">
-            <div className="grid gap-4 rounded-xl border border-emerald-100 bg-emerald-50/60 p-4 text-sm sm:grid-cols-2">
+            <div className="grid gap-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm sm:grid-cols-2">
               <div>
-                <p className="text-xs text-slate-500">Booking ID</p>
-                <p className="mt-0.5 font-mono text-xs font-semibold text-slate-900">
+                <p className="text-xs text-zinc-400">Booking ID</p>
+                <p className="mt-0.5 font-mono text-xs font-semibold text-zinc-100">
                   {booking.id}
                 </p>
               </div>
               <div>
-                <p className="text-xs text-slate-500">Payment Reference</p>
-                <p className="mt-0.5 font-mono text-xs font-semibold text-slate-900">
+                <p className="text-xs text-zinc-400">Payment Reference</p>
+                <p className="mt-0.5 font-mono text-xs font-semibold text-zinc-100">
                   {booking.razorpayOrderId ?? 'Confirmed'}
                 </p>
               </div>
             </div>
 
-            <dl className="divide-y divide-slate-100 text-sm">
+            <dl className="divide-y divide-zinc-800/80 text-sm">
               <div className="flex justify-between py-3">
-                <dt className="text-slate-500">Service</dt>
-                <dd className="font-semibold text-slate-900">{serviceName}</dd>
+                <dt className="text-zinc-400">Service</dt>
+                <dd className="font-semibold text-zinc-100">{serviceName}</dd>
               </div>
               <div className="flex justify-between py-3">
-                <dt className="text-slate-500">Specialist</dt>
-                <dd className="font-semibold text-slate-900">{doctorName}</dd>
+                <dt className="text-zinc-400">Specialist</dt>
+                <dd className="font-semibold text-zinc-100">{doctorName}</dd>
               </div>
               <div className="flex justify-between py-3">
-                <dt className="text-slate-500">Date</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-zinc-400">Date</dt>
+                <dd className="font-semibold text-zinc-100">
                   {formatBookingDate(booking.startTime)}
                 </dd>
               </div>
               <div className="flex justify-between py-3">
-                <dt className="text-slate-500">Time (UTC)</dt>
-                <dd className="font-semibold text-slate-900">
+                <dt className="text-zinc-400">Time (UTC)</dt>
+                <dd className="font-semibold text-zinc-100">
                   {formatSlotTime(booking.startTime)} – {formatSlotTime(booking.endTime)}
                 </dd>
               </div>
               <div className="flex justify-between py-3">
-                <dt className="text-slate-500">Amount Paid</dt>
-                <dd className="font-bold text-emerald-700">
+                <dt className="text-zinc-400">Amount Paid</dt>
+                <dd className="font-bold text-emerald-300">
                   {formatInrFromPaise(amountInPaise)}
                 </dd>
               </div>
@@ -311,7 +311,7 @@ export function BookingCheckoutPage() {
 
             <Link
               to={`/c/${slug}`}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+              className="inline-flex items-center gap-2 rounded-xl border border-zinc-800/90 bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-zinc-200 transition hover:border-indigo-500/40"
             >
               <ArrowLeft className="h-4 w-4" />
               Book Another Appointment
@@ -329,30 +329,30 @@ export function BookingCheckoutPage() {
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <Link
         to={`/c/${slug}`}
-        className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900"
+        className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-400 hover:text-zinc-100"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to {clinicName}
       </Link>
 
-      <div className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="mt-4 overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#09090E] shadow-sm">
         {/* Live Countdown Banner */}
         <div
           className={`flex items-center justify-between px-6 py-4 ${
             isUrgent
-              ? 'border-b border-rose-200 bg-rose-50 text-rose-900'
-              : 'border-b border-indigo-100 bg-indigo-50 text-indigo-950'
+              ? 'border-b border-rose-500/30 bg-rose-500/15 text-rose-200'
+              : 'border-b border-indigo-500/30 bg-gradient-to-r from-[#0A0818] via-indigo-950/70 to-black text-indigo-100'
           }`}
         >
           <div className="flex items-center gap-2.5">
             <Timer
-              className={`h-5 w-5 ${isUrgent ? 'text-rose-600' : 'text-indigo-600'}`}
+              className={`h-5 w-5 ${isUrgent ? 'text-rose-400' : 'text-indigo-400'}`}
             />
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider opacity-75">
+              <p className="text-xs font-semibold uppercase tracking-wider opacity-80">
                 Slot Reserved For Checkout
               </p>
-              <p className="text-xs opacity-80">
+              <p className="text-xs opacity-75">
                 Complete payment before the hold timer expires
               </p>
             </div>
@@ -360,7 +360,9 @@ export function BookingCheckoutPage() {
 
           <span
             className={`rounded-xl px-3.5 py-1.5 font-mono text-xl font-bold tracking-tight ${
-              isUrgent ? 'bg-rose-600 text-white' : 'bg-indigo-600 text-white'
+              isUrgent
+                ? 'border border-rose-500/40 bg-rose-600 text-white'
+                : 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-950/60'
             }`}
           >
             {formatCountdown(remainingMs)}
@@ -369,41 +371,41 @@ export function BookingCheckoutPage() {
 
         {/* Booking Summary */}
         <div className="p-6">
-          <h1 className="text-xl font-bold text-slate-900">Appointment Summary</h1>
-          <p className="mt-0.5 text-xs text-slate-500">
-            Booking ID: <span className="font-mono">{booking.id}</span>
+          <h1 className="text-xl font-bold text-zinc-100">Appointment Summary</h1>
+          <p className="mt-0.5 text-xs text-zinc-400">
+            Booking ID: <span className="font-mono text-zinc-300">{booking.id}</span>
           </p>
 
-          <div className="mt-5 grid gap-4 rounded-xl border border-slate-200 bg-slate-50 p-4 sm:grid-cols-2">
+          <div className="mt-5 grid gap-4 rounded-xl border border-zinc-800/90 bg-black p-4 sm:grid-cols-2">
             <div className="flex items-start gap-3">
-              <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+              <Stethoscope className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
               <div>
-                <p className="text-xs text-slate-500">Clinic & Specialist</p>
-                <p className="text-sm font-semibold text-slate-900">{doctorName}</p>
-                <p className="text-xs text-slate-600">{clinicName}</p>
+                <p className="text-xs text-zinc-500">Clinic & Specialist</p>
+                <p className="text-sm font-semibold text-zinc-100">{doctorName}</p>
+                <p className="text-xs text-zinc-400">{clinicName}</p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+              <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
               <div>
-                <p className="text-xs text-slate-500">Date & Time (UTC)</p>
-                <p className="text-sm font-semibold text-slate-900">
+                <p className="text-xs text-zinc-500">Date & Time (UTC)</p>
+                <p className="text-sm font-semibold text-zinc-100">
                   {formatBookingDate(booking.startTime)}
                 </p>
-                <p className="text-xs text-slate-600">
+                <p className="text-xs text-zinc-400">
                   {formatSlotTime(booking.startTime)} – {formatSlotTime(booking.endTime)}
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+              <Clock className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
               <div>
-                <p className="text-xs text-slate-500">Service</p>
-                <p className="text-sm font-semibold text-slate-900">{serviceName}</p>
+                <p className="text-xs text-zinc-500">Service</p>
+                <p className="text-sm font-semibold text-zinc-100">{serviceName}</p>
                 {booking.service && (
-                  <p className="text-xs text-slate-600">
+                  <p className="text-xs text-zinc-400">
                     {booking.service.durationMinutes} minutes
                   </p>
                 )}
@@ -411,10 +413,10 @@ export function BookingCheckoutPage() {
             </div>
 
             <div className="flex items-start gap-3">
-              <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-indigo-600" />
+              <Receipt className="mt-0.5 h-4 w-4 shrink-0 text-indigo-400" />
               <div>
-                <p className="text-xs text-slate-500">Total Payable</p>
-                <p className="text-lg font-bold text-slate-900">
+                <p className="text-xs text-zinc-500">Total Payable</p>
+                <p className="text-lg font-bold text-indigo-300">
                   {formatInrFromPaise(amountInPaise)}
                 </p>
               </div>
@@ -422,36 +424,36 @@ export function BookingCheckoutPage() {
           </div>
 
           {orderInfo && (
-            <div className="mt-5 rounded-xl border border-emerald-200 bg-emerald-50 p-4">
-              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-900">
-                <BadgeCheck className="h-5 w-5 text-emerald-600" />
+            <div className="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/15 p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-emerald-300">
+                <BadgeCheck className="h-5 w-5 text-emerald-400" />
                 <span>Razorpay Order Created</span>
               </div>
-              <dl className="mt-3 space-y-1.5 text-xs text-emerald-900">
+              <dl className="mt-3 space-y-1.5 text-xs text-emerald-200">
                 <div className="flex justify-between">
-                  <dt className="text-emerald-700">Order ID</dt>
+                  <dt className="text-emerald-300/80">Order ID</dt>
                   <dd className="font-mono font-semibold">{orderInfo.orderId}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-emerald-700">Amount</dt>
+                  <dt className="text-emerald-300/80">Amount</dt>
                   <dd className="font-semibold">
                     {formatInrFromPaise(orderInfo.amountInPaise)} ({orderInfo.currency})
                   </dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-emerald-700">Status</dt>
+                  <dt className="text-emerald-300/80">Status</dt>
                   <dd className="font-semibold">Awaiting Razorpay payment capture</dd>
                 </div>
               </dl>
 
               {orderInfo.keyId?.startsWith('rzp_test_placeholder') && (
-                <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 p-3.5">
+                <div className="mt-4 rounded-lg border border-amber-500/30 bg-amber-500/15 p-3.5">
                   <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
                     <div>
-                      <p className="text-xs font-semibold uppercase tracking-wider text-amber-800">
+                      <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
                         Sandbox Mode
                       </p>
-                      <p className="mt-0.5 text-xs text-amber-700">
+                      <p className="mt-0.5 text-xs text-amber-200/80">
                         Placeholder Razorpay key detected. Simulate a captured webhook to test
                         confirmation.
                       </p>
@@ -460,7 +462,7 @@ export function BookingCheckoutPage() {
                       type="button"
                       onClick={handleSimulatePayment}
                       disabled={simulating || paying || cancelling}
-                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-amber-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-amber-500 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {simulating ? (
                         <>
@@ -478,7 +480,7 @@ export function BookingCheckoutPage() {
           )}
 
           {actionError && (
-            <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
+            <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/15 p-3 text-xs text-rose-300">
               <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>{actionError}</span>
             </div>
@@ -489,7 +491,7 @@ export function BookingCheckoutPage() {
               type="button"
               onClick={handleProceedToPay}
               disabled={paying || cancelling}
-              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:from-indigo-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {paying ? (
                 <>
@@ -508,7 +510,7 @@ export function BookingCheckoutPage() {
               type="button"
               onClick={handleCancelHold}
               disabled={cancelling || paying}
-              className="flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex items-center justify-center gap-2 rounded-xl border border-zinc-800/90 bg-zinc-950 px-5 py-3 text-sm font-semibold text-zinc-300 transition hover:border-indigo-500/40 hover:text-zinc-100 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {cancelling ? (
                 <>

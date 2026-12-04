@@ -33,11 +33,11 @@ const STATUS_TABS: StatusFilter[] = [
 ];
 
 const STATUS_BADGE_CLASSES: Record<BookingStatus, string> = {
-  CONFIRMED: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
-  HELD: 'bg-amber-50 text-amber-700 ring-amber-200',
-  COMPLETED: 'bg-indigo-50 text-indigo-700 ring-indigo-200',
-  CANCELLED: 'bg-slate-100 text-slate-600 ring-slate-200',
-  EXPIRED: 'bg-rose-50 text-rose-700 ring-rose-200',
+  CONFIRMED: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+  HELD: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+  COMPLETED: 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+  CANCELLED: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+  EXPIRED: 'bg-rose-500/15 text-rose-300 border-rose-500/30',
 };
 
 export function DashboardPage() {
@@ -160,11 +160,11 @@ export function DashboardPage() {
       {/* Header */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+          <h1 className="text-2xl font-bold tracking-tight text-zinc-100">
             {organization?.name ?? 'Clinic'} Dashboard
           </h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Signed in as <span className="font-medium text-slate-700">{user.name}</span> (
+          <p className="mt-1 text-sm text-zinc-400">
+            Signed in as <span className="font-medium text-zinc-200">{user.name}</span> (
             {user.role})
           </p>
         </div>
@@ -173,7 +173,7 @@ export function DashboardPage() {
           type="button"
           onClick={() => void loadDashboard(true)}
           disabled={refreshing || loading}
-          className="inline-flex items-center gap-2 self-start rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 disabled:opacity-60"
+          className="inline-flex items-center gap-2 self-start rounded-xl border border-zinc-800/90 bg-zinc-950 px-4 py-2 text-sm font-semibold text-zinc-200 shadow-sm transition hover:border-indigo-500/40 hover:text-zinc-100 disabled:opacity-60"
         >
           <RefreshCw className={`h-4 w-4 ${refreshing ? 'animate-spin' : ''}`} />
           <span>Refresh</span>
@@ -182,38 +182,38 @@ export function DashboardPage() {
 
       {/* Summary Metric Cards */}
       <section className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-5 shadow-sm transition hover:border-indigo-500/40">
+          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
             <span>Total Bookings</span>
-            <CalendarCheck2 className="h-4 w-4 text-indigo-600" />
+            <CalendarCheck2 className="h-4 w-4 text-indigo-400" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{metrics.totalBookings}</p>
+          <p className="mt-2 text-2xl font-bold text-zinc-100">{metrics.totalBookings}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-5 shadow-sm transition hover:border-indigo-500/40">
+          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
             <span>Confirmed Revenue</span>
-            <IndianRupee className="h-4 w-4 text-emerald-600" />
+            <IndianRupee className="h-4 w-4 text-emerald-400" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">
+          <p className="mt-2 text-2xl font-bold text-zinc-100">
             {formatInrFromPaise(metrics.confirmedRevenuePaise)}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-5 shadow-sm transition hover:border-indigo-500/40">
+          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
             <span>Active Holds</span>
-            <Timer className="h-4 w-4 text-amber-600" />
+            <Timer className="h-4 w-4 text-amber-400" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{metrics.activeHolds}</p>
+          <p className="mt-2 text-2xl font-bold text-zinc-100">{metrics.activeHolds}</p>
         </div>
 
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="flex items-center justify-between text-xs font-medium text-slate-500">
+        <div className="rounded-2xl border border-zinc-800/90 bg-[#09090E] p-5 shadow-sm transition hover:border-indigo-500/40">
+          <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
             <span>Completed Visits</span>
-            <CheckCircle2 className="h-4 w-4 text-indigo-600" />
+            <CheckCircle2 className="h-4 w-4 text-indigo-400" />
           </div>
-          <p className="mt-2 text-2xl font-bold text-slate-900">{metrics.completedVisits}</p>
+          <p className="mt-2 text-2xl font-bold text-zinc-100">{metrics.completedVisits}</p>
         </div>
       </section>
 
@@ -228,8 +228,8 @@ export function DashboardPage() {
               onClick={() => setActiveFilter(status)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
                 isActive
-                  ? 'bg-slate-900 text-white shadow-sm'
-                  : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50'
+                  ? 'bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-950/60 hover:from-indigo-500 hover:to-violet-500'
+                  : 'border border-zinc-800/90 bg-zinc-950 text-zinc-400 hover:border-indigo-500/40 hover:text-zinc-100'
               }`}
             >
               {status}
@@ -239,28 +239,28 @@ export function DashboardPage() {
       </div>
 
       {error && (
-        <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm text-rose-700">
+        <div className="mt-4 flex items-start gap-2 rounded-xl border border-rose-500/30 bg-rose-500/15 p-3.5 text-sm text-rose-300">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <span>{error}</span>
         </div>
       )}
 
       {/* Bookings Table */}
-      <section className="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <section className="mt-4 overflow-hidden rounded-2xl border border-zinc-800/90 bg-[#09090E] shadow-sm">
         {loading ? (
           <div className="space-y-3 p-6">
             {Array.from({ length: 4 }).map((_, idx) => (
-              <div key={idx} className="h-12 animate-pulse rounded-xl bg-slate-100" />
+              <div key={idx} className="h-12 animate-pulse rounded-xl bg-zinc-900" />
             ))}
           </div>
         ) : filteredBookings.length === 0 ? (
-          <div className="p-12 text-center text-sm text-slate-500">
-            No bookings found for status <span className="font-semibold">{activeFilter}</span>.
+          <div className="p-12 text-center text-sm text-zinc-400">
+            No bookings found for status <span className="font-semibold text-zinc-200">{activeFilter}</span>.
           </div>
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[780px] divide-y divide-slate-200 text-left text-sm">
-              <thead className="bg-slate-50 text-xs font-semibold uppercase tracking-wider text-slate-500">
+            <table className="w-full min-w-[780px] divide-y divide-zinc-800/90 text-left text-sm">
+              <thead className="bg-black text-xs font-semibold uppercase tracking-wider text-zinc-400">
                 <tr>
                   <th className="px-5 py-3.5">Patient</th>
                   <th className="px-5 py-3.5">Service & Fee</th>
@@ -270,7 +270,7 @@ export function DashboardPage() {
                   <th className="px-5 py-3.5 text-right">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-zinc-800/70">
                 {filteredBookings.map((booking) => {
                   const doctorName =
                     booking.staff?.name ??
@@ -280,42 +280,42 @@ export function DashboardPage() {
                   const isUpdating = updatingId === booking.id;
 
                   return (
-                    <tr key={booking.id} className="transition hover:bg-slate-50/70">
+                    <tr key={booking.id} className="transition hover:bg-indigo-500/5">
                       <td className="px-5 py-4">
-                        <p className="font-semibold text-slate-900">
+                        <p className="font-semibold text-zinc-100">
                           {booking.customer?.name ?? 'Patient'}
                         </p>
-                        <p className="text-xs text-slate-500">
+                        <p className="text-xs text-zinc-400">
                           {booking.customer?.email ?? '—'}
                         </p>
                       </td>
 
                       <td className="px-5 py-4">
-                        <p className="font-medium text-slate-900">
+                        <p className="font-medium text-zinc-100">
                           {booking.service?.name ?? 'Appointment'}
                         </p>
-                        <p className="text-xs font-semibold text-slate-600">
+                        <p className="text-xs font-semibold text-zinc-400">
                           {booking.service
                             ? formatInrFromPaise(booking.service.priceInPaise)
                             : '—'}
                         </p>
                       </td>
 
-                      <td className="px-5 py-4 text-slate-700">{doctorName}</td>
+                      <td className="px-5 py-4 text-zinc-300">{doctorName}</td>
 
                       <td className="px-5 py-4">
-                        <p className="font-medium text-slate-900">
+                        <p className="font-medium text-zinc-100">
                           {formatBookingDate(booking.startTime)}
                         </p>
-                        <p className="inline-flex items-center gap-1 text-xs text-slate-500">
-                          <Clock className="h-3 w-3" />
+                        <p className="inline-flex items-center gap-1 text-xs text-zinc-400">
+                          <Clock className="h-3 w-3 text-indigo-400" />
                           {formatSlotTime(booking.startTime)} – {formatSlotTime(booking.endTime)}
                         </p>
                       </td>
 
                       <td className="px-5 py-4">
                         <span
-                          className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${
+                          className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
                             STATUS_BADGE_CLASSES[booking.status]
                           }`}
                         >
@@ -330,7 +330,7 @@ export function DashboardPage() {
                               type="button"
                               disabled={isUpdating}
                               onClick={() => void handleStatusAction(booking.id, 'COMPLETED')}
-                              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-xs font-semibold text-white transition hover:bg-indigo-700 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-lg bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 px-2.5 py-1.5 text-xs font-semibold text-white shadow-lg shadow-indigo-950/60 transition hover:from-indigo-500 hover:to-violet-500 disabled:opacity-50"
                             >
                               {isUpdating ? (
                                 <Loader2 className="h-3.5 w-3.5 animate-spin" />
@@ -344,14 +344,14 @@ export function DashboardPage() {
                               type="button"
                               disabled={isUpdating}
                               onClick={() => void handleStatusAction(booking.id, 'CANCELLED')}
-                              className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
+                              className="inline-flex items-center gap-1 rounded-lg border border-zinc-800/90 bg-zinc-950 px-2.5 py-1.5 text-xs font-semibold text-zinc-300 transition hover:border-rose-500/40 hover:text-rose-300 disabled:opacity-50"
                             >
-                              <XCircle className="h-3.5 w-3.5 text-rose-500" />
+                              <XCircle className="h-3.5 w-3.5 text-rose-400" />
                               Cancel
                             </button>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-400">—</span>
+                          <span className="text-xs text-zinc-600">—</span>
                         )}
                       </td>
                     </tr>
