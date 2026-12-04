@@ -122,6 +122,50 @@ export function ClinicBookingPage() {
   );
 
   useEffect(() => {
+    if (!selectedService || !selectedStaff || dateOptions.length === 0) {
+      return;
+    }
+
+    let active = true;
+
+    async function ensureWorkingDateSelected() {
+      const todayStr = dateOptions[0].dateStr;
+      try {
+        const todayRes = await getPublicSlots(slug, {
+          serviceId: selectedService!.id,
+          staffId: selectedStaff!.id,
+          date: todayStr,
+        });
+        if (!active || todayRes.slots.length > 0) {
+          return;
+        }
+
+        for (let i = 1; i < dateOptions.length; i += 1) {
+          const candidate = dateOptions[i].dateStr;
+          const res = await getPublicSlots(slug, {
+            serviceId: selectedService!.id,
+            staffId: selectedStaff!.id,
+            date: candidate,
+          });
+          if (!active) return;
+          if (res.slots.length > 0) {
+            setSelectedDate(candidate);
+            return;
+          }
+        }
+      } catch {
+        // Ignore probing errors; the main slots effect handles error display.
+      }
+    }
+
+    void ensureWorkingDateSelected();
+
+    return () => {
+      active = false;
+    };
+  }, [slug, selectedService, selectedStaff, dateOptions]);
+
+  useEffect(() => {
     if (!selectedService || !selectedStaff || !selectedDate) {
       setSlots([]);
       setSelectedSlot(null);
