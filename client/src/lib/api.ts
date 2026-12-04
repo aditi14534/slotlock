@@ -11,6 +11,14 @@ import type {
   UpdatableBookingStatus,
 } from '../types/api';
 
+const rawApiBaseUrl = (import.meta.env.VITE_API_URL ?? '').trim();
+const API_BASE_URL = rawApiBaseUrl.replace(/\/+$/, '').replace(/\/api$/, '');
+
+function buildApiUrl(path: string): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${API_BASE_URL}${normalizedPath}`;
+}
+
 /**
  * Error thrown when an API request fails with a non-2xx HTTP status.
  */
@@ -32,19 +40,26 @@ async function apiRequest<T>(path: string, init: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const response = await fetch(path, {
+  const response = await fetch(buildApiUrl(path), {
     ...init,
     headers,
   });
 
   const contentType = response.headers.get('content-type') ?? '';
-  const isJson = contentType.includes('application/json');
+  const isJson = contentType.toLowerCase().includes('application/json');
   const payload = isJson ? ((await response.json()) as unknown) : null;
 
   if (!response.ok) {
     const errorBody = payload as Partial<ApiErrorResponse> | null;
     const message = errorBody?.error || `Request failed with status ${response.status}`;
     throw new ApiError(message, response.status, errorBody?.details);
+  }
+
+  if (!isJson || payload === null) {
+    throw new ApiError(
+      `Expected JSON response from API, received ${contentType || 'unknown content type'}`,
+      response.status,
+    );
   }
 
   return payload as T;
