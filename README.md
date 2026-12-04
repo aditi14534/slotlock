@@ -6,6 +6,19 @@ SlotLock eliminates double-bookings under high concurrency using distributed Red
 
 ---
 
+## Live Demo
+
+- **Public Booking Page:** https://slotlock-pi.vercel.app/c/apollo-dental
+- **Staff Login:** https://slotlock-pi.vercel.app/login
+- **Demo Staff Credentials** (seeded in [seed.ts](server/prisma/seed.ts)):
+  - **Organization Slug:** `apollo-dental`
+  - **Owner (`Dr. Aditi`):** `aditi@apollo.com` / `Password@123`
+  - **Staff (`Dr. Rohan Sharma`):** `rohan@apollo.com` / `Password@123`
+
+> **Note:** The backend API is hosted on Render's free tier, so the first request after inactivity may take **~30 seconds** while the server wakes from a cold start.
+
+---
+
 ## Project Overview & Problem Solved
 
 In high-demand service businesses (clinics, salons, consultants), two customers frequently attempt to book the exact same specialist and time slot simultaneously. Traditional "check-then-insert" database queries suffer from race conditions (TOCTOU bugs) and leave abandoned reservations stuck indefinitely when users drop off mid-checkout.
